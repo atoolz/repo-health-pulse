@@ -9,20 +9,24 @@
         0%, 100% { opacity: 0.7; }
         50% { opacity: 1; }
       }
+      @keyframes badge-blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
       .badge-bg-left { fill: #1a1c20; }
-      .badge-bg-right { fill: #24221a; }
+      .badge-bg-right { fill: #241a1a; }
       .badge-text { fill: #e2e8f0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; }
-      .badge-value { fill: #eab308; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 11px; font-weight: bold;  }
+      .badge-value { fill: #ef4444; font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 11px; font-weight: bold; animation: badge-blink 1s ease-in-out infinite; }
       .badge-ecg {
         fill: none;
-        stroke: #eab308;
+        stroke: #ef4444;
         stroke-width: 1.8;
         stroke-linecap: round;
         /* no filter - avoids render glitch */
         stroke-dasharray: 200;
-        animation: badge-trace 2.5s linear infinite;
+        animation: badge-trace 3.5s linear infinite;
       }
-      .badge-heart { fill: #eab308; font-size: 10px; animation: badge-pulse 0.6s ease-in-out infinite; }
+      .badge-heart { fill: #ef4444; font-size: 10px; animation: badge-blink 0.4s ease-in-out infinite; }
 
       @media (prefers-color-scheme: light) {
         .badge-bg-left { fill: #f1f5f9; }
@@ -35,12 +39,12 @@
   <rect class="badge-bg-left" width="90" height="32" rx="4"/>
   <rect class="badge-bg-right" x="90" width="190" height="32" rx="0"/>
   <rect class="badge-bg-right" x="276" width="4" height="32" rx="4"/>
-  <rect fill="none" stroke="#2e3238" stroke-width="1" x="0.5" y="0.5" width="279" height="31" rx="4"/>
+  <rect fill="none" stroke="#ef444425" stroke-width="1" x="0.5" y="0.5" width="279" height="31" rx="4"/>
 
   <text class="badge-text" x="10" y="20">health</text>
 
-  <path class="badge-ecg" d="M 95,16 L 95,15.37 L 96.56,16.53 L 98.12,16.55 L 99.68,15.6 L 101.24,16.31 L 102.8,16.31 L 104.36,16.12 L 105.92,15.99 L 107.48,16.05 L 109.04,14.6 L 110.6,6.93 L 112.16,14.99 L 113.73,15.42 L 115.29,14.25 L 116.85,13.65 L 118.41,13.59 L 119.97,13.29 L 121.53,13.38 L 123.09,14.44 L 124.65,15.46 L 126.21,15.94 L 127.77,15.93 L 129.33,15.87 L 130.89,15.83 L 132.45,16.1 L 134.01,15.97 L 135.57,15.86 L 137.13,16.05 L 138.69,15.93 L 140.25,15.86 L 141.81,15.98 L 143.37,15.88 L 144.93,15.92 L 146.49,16.04 L 148.05,16.13 L 149.61,16.09 L 151.18,16.08 L 152.74,16.06 L 154.3,16.04 L 155.86,15.99 L 166.78,16.11 L 176.14,15.99 L 176.14,15.6 L 177.66,16.26 L 179.18,16.19 L 180.7,16.03 L 182.22,16.01 L 183.74,16.27 L 185.25,15.74 L 186.77,15.93 L 188.29,16.2 L 189.81,14.62 L 191.33,6.76 L 192.85,14.99 L 194.37,15.2 L 195.89,14.43 L 197.4,13.64 L 198.92,13.46 L 200.44,13.16 L 201.96,13.47 L 203.48,14.48 L 205,15.39 L 206.52,16.03 L 208.04,16.02 L 209.55,15.94 L 211.07,16.17 L 212.59,16.17 L 214.11,16.06 L 215.63,15.95 L 217.15,16.08 L 218.67,16.12 L 220.18,16.07 L 221.7,16.14 L 223.22,15.9 L 224.74,15.96 L 226,16"/>
+  <path class="badge-ecg" d="M 95,16 L 95,15.3 L 96.59,16.62 L 98.17,16.65 L 99.76,15.52 L 101.35,16.21 L 102.93,16.4 L 104.52,16.18 L 106.1,16.03 L 107.69,16.01 L 109.28,14.58 L 110.86,7.1 L 112.45,15.06 L 114.04,15.47 L 115.62,14.19 L 117.21,13.55 L 118.8,13.67 L 120.38,13.32 L 121.97,13.38 L 123.56,14.5 L 125.14,15.48 L 126.73,15.97 L 128.31,15.89 L 129.9,15.79 L 131.49,15.73 L 133.07,16.16 L 134.66,15.94 L 136.25,15.78 L 137.83,16.08 L 139.42,15.88 L 141.01,15.78 L 142.59,15.97 L 144.18,15.8 L 145.77,15.87 L 147.35,16.07 L 148.94,16.22 L 150.52,16.14 L 152.11,16.14 L 153.7,16.1 L 155.28,16.06 L 156.87,15.98 L 167.98,16.17 L 177.49,15.98 L 177.49,15.5 L 179.04,16.21 L 180.58,16.14 L 182.12,16.06 L 183.66,15.99 L 185.2,16.37 L 186.74,15.66 L 188.28,15.9 L 189.82,16.26 L 191.36,14.62 L 192.91,6.83 L 194.45,15.05 L 195.99,15.13 L 197.53,14.48 L 199.07,13.54 L 200.61,13.46 L 202.15,13.1 L 203.69,13.52 L 205.24,14.56 L 206.78,15.36 L 208.32,16.12 L 209.86,16.04 L 211.4,15.91 L 212.94,16.27 L 214.48,16.27 L 216.02,16.1 L 217.57,15.93 L 219.11,16.13 L 220.65,16.19 L 222.19,16.11 L 223.73,16.23 L 225.27,15.84 L 226,16"/>
 
-  <text class="badge-value" x="232" y="20">57/100</text>
+  <text class="badge-value" x="232" y="20">46/100</text>
   <text class="badge-heart" x="268" y="20">&#x2665;</text>
 </svg>
